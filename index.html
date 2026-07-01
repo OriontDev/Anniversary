@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 3-Month Anniversary, My Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg-color: #f8f1e5;
+            --text-dark: #3a2522;
+            --accent-gold: #c5a059;
+            --burgundy: #6b2727;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at center, transparent 0%, #e6dcc6 100%),
+                url('https://www.transparenttextures.com/patterns/aged-paper.png');
+            color: var(--text-dark);
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Intro Screen (The Letter) --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            transition: opacity 1.5s ease, visibility 1.5s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #d4c4a8;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), inset 0 0 30px rgba(139, 115, 85, 0.3);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #c8b594;
+            border-bottom: 110px solid transparent;
+            z-index: 2;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--burgundy);
+            border-radius: 50%;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 15px #3f1111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-gold);
+            font-family: 'Alex Brush', cursive;
+            font-size: 32px;
+            border: 2px solid #8c3636;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -50px;
+            color: #fff;
+            font-style: italic;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* --- Main Content (Camera Roll Scrapbook) --- */
+        #main-content {
+            display: none;
+            opacity: 0;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            transition: opacity 2s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            border: 2px solid var(--accent-gold);
+            outline: 1px solid var(--accent-gold);
+            outline-offset: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.5rem;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            border-top: 1px solid var(--accent-gold);
+            border-bottom: 1px solid var(--accent-gold);
+            padding: 10px 0;
+            display: inline-block;
+        }
+
+        .message-block {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+
+        .message-block span.highlight {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.5rem;
+            color: var(--burgundy);
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Camera Roll / Scrapbook Grid */
+        .camera-roll {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .photo-frame {
+            background: #fff;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15), inset 0 0 5px rgba(0,0,0,0.05);
+            border: 1px solid #e0d8c3;
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .photo-frame:nth-child(odd) {
+            transform: rotate(-3deg);
+        }
+
+        .photo-frame:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(0deg);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            filter: sepia(10%) contrast(110%);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Alex Brush', cursive;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+        }
+
+        /* Decorative Elements */
+        .flourish {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 100px;
+            padding-bottom: 50px;
+            font-size: 1.5rem;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer .signature {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3rem;
+            color: var(--burgundy);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3.5rem; }
+            .envelope { width: 280px; height: 180px; }
+            .envelope::before { border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 90px solid #c8b594; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="envelope" onclick="openLetter()">
+            <div class="wax-seal">3</div>
+            <div class="click-hint">Click to break the seal...</div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Happy Anniversary</h1>
+            <div class="subtitle">Three Beautiful Months With You</div>
+        </header>
+
+        <div class="message-block">
+            <p>My dearest,</p>
+            <p>It feels like just yesterday that this beautiful journey began. These past three months have been filled with so much laughter, warmth, and love. I wanted to make something special for you—a little gallery of us, to look back on everything we've shared so far.</p>
+            <span class="highlight">Here is our story...</span>
+        </div>
+
+        <div class="flourish">❦</div>
+
+        <div class="camera-roll">
+            <div class="photo-frame">
+                <img src="img1.jpeg" alt="Memory 1">
+                <div class="photo-caption">First CFD</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img2.jpeg" alt="Memory 2">
+                <div class="photo-caption">That time we walked around my school</div>
+            </div>
+
+            <div class="message-block">
+                <p>Every moment spent with you becomes a memory I want to frame and keep forever. From the quiet days to our fun little adventures, everything is better when you're by my side.</p>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img3.jpeg" alt="Memory 3">
+                <div class="photo-caption">Just you & me</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img4.jpeg" alt="Memory 4">
+                <div class="photo-caption">Level 21 Hangout</div>
+            </div>
+
+            <div class="flourish">❧</div>
+
+            <div class="photo-frame">
+                <img src="img5.jpeg" alt="Memory 5">
+                <div class="photo-caption">First time you held my hand</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img6.jpeg" alt="Memory 6">
+                <div class="photo-caption">My favorite view btw</div>
+            </div>
+
+            <div class="message-block">
+                <p>I love learning more about you every single day. I love our conversations, our comfortable silences, and the way you make my heart skip a beat every time I look at you.</p>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img7.jpeg" alt="Memory 7">
+                <div class="photo-caption">My fav memory!!</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img8.jpeg" alt="Memory 8">
+                <div class="photo-caption">Cutestt</div>
+            </div>
+
+            <div class="flourish">❦</div>
+
+            <div class="photo-frame">
+                <img src="img12.jpeg" alt="Memory 9">
+                <div class="photo-caption">My safe place</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img9.jpeg" alt="Memory 10">
+                <div class="photo-caption">My dearest</div>
+            </div>
+
+            <div class="message-block">
+                <p>Three months down, and hopefully so many more to come. Thank you for being the amazing, beautiful person that you are. Thank you for being mine.</p>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img10.jpeg" alt="Memory 11">
+                <div class="photo-caption">Movie Date!!1!</div>
+            </div>
+
+            <div class="photo-frame">
+                <img src="img11.jpeg" alt="Memory 12">
+                <div class="photo-caption">To many more...</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Happy 3rd Mensiversary, my lovee.</p>
+            <div class="signature">Yours always, teh ori</div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const intro = document.getElementById('intro-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            // Fade out the envelope
+            intro.style.opacity = '0';
+            
+            // Wait for fade out to finish, then hide intro and show main content
+            setTimeout(() => {
+                intro.style.display = 'none';
+                
+                mainContent.style.display = 'block';
+                // Small delay to ensure display: block applies before fading in
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                }, 50);
+                
+                // Scroll to top just in case
+                window.scrollTo(0, 0);
+            }, 1500); // Matches the CSS transition time
+        }
+    </script>
+</body>
+</html>
